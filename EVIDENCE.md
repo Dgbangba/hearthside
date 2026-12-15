@@ -49,3 +49,21 @@ Real transactions against a local chain, two keys (host `g184g3d705ggwle3r8yfezk
 - Onyx testnet deployment (needs user key + faucet hCaptcha).
 - Public GitHub repo, demo video, DoraHacks submission.
 - Exact commands and Lagos deadlines for all of these are in `SUBMISSION.md`.
+
+## Onyx deploy attempt 15 Dec 2026
+
+- Faucet confirmed on-chain: host g184g3d705ggwle3r8yfezke8lrsxrp2wxeljxns balance 100000000ugnot (100 GNOT), account 10397 seq 0, via RPC abci_query bank/balances.
+- gnokey direct TLS to rpc.onyx fails via VM proxy; workaround verified: local relay 127.0.0.1:8791 forwarding to RPC, gnokey -remote tcp://127.0.0.1:8791 queries succeed.
+- BLOCKER: host/guest key password not recorded and not in common/documented list tried; signing fails "invalid account password". 100 GNOT stranded on host until password recovered.
+- Fresh deployer key created: deployer = g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75 (password in local .deployer-password, mode 600, not in repo). Needs faucet 100 GNOT (Onyx) — then deploy path gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside via relay route above.
+- gnomod.toml currently points at host path; update to deployer path before addpkg.
+- No mainnet, no spend, realm NOT yet deployed on Onyx.
+
+## Onyx deployment CONFIRMED 15 Dec 2026
+
+- Faucet: 100 GNOT to deployer g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75 (balance query 100000000ugnot before deploy, 99000000ugnot after addpkg deposit/fee).
+- gnomod module updated to gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside.
+- addpkg via relay 127.0.0.1:8791: OK, tx 432Zgebv5qGSoXeBOOTN5UU8xdNx7Q0h2DcLtzjq06U=, height 1877906.
+- GPAS activation lag: immediate SetKeeper panicked package-not-found and render 404; ~1 minute later render 200.
+- SetKeeper retry OK: tx NmLR5mVvrOSuIuVA1euOFvgQ/HFgNGusN87dzXldhWQ=, height 1877920, KeeperSet event.
+- Live: https://onyx.testnets.gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside render verified with keeper address, 0 rounds/entries/tips.

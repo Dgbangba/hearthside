@@ -113,7 +113,7 @@ Open http://localhost:8888 and click into `gno.land/r/dev/hearthside`. Local key
 
 5. Set the keeper (you, the deployer) immediately, then run the demo flow in `scripts/demo.sh`.
 
-Deployment link: _to be added after testnet deploy._
+Deployment link (Onyx testnet, live 15 Dec 2026): https://onyx.testnets.gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside
 
 ## Function reference
 

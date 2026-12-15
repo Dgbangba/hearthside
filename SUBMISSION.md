@@ -58,8 +58,8 @@ Roadmap: mainnet deploy with a named namespace, recurring rounds, GRC20 chip sup
 **Links to paste**
 
 - Code repository: https://github.com/Dgbangba/hearthside
-- Live deployment (Onyx testnet): `https://onyx.testnets.gno.land/r/<your-g1-address>/hearthside`
-- Demo video: `<YouTube URL — after upload>`
+- Live deployment (Onyx testnet): https://onyx.testnets.gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside
+- Demo video: https://youtu.be/SUzz5WGjC30
 
 ## Demo video script (2–3 minutes)
 
@@ -82,7 +82,7 @@ Hard deadline: **Fri 18 Dec 2026, 02:00 Lagos**. Do these in order; steps 1–6 
 2. **Install the toolchain (15 min).** On your PC (Windows: use WSL): run the install commands in README "Run the tests". Verify: `gno version && gnokey version`.
 3. **Create your testnet key (5 min).** `gnokey add hearthside` — save the 24-word mnemonic offline (testnet only; never reuse for real funds). `gnokey list` and copy your `g1...` address. Also create a second key for the demo guest: `gnokey add guest2`.
 4. **Faucet (5 min, needs your captcha).** Go to https://faucet.gno.land, paste your `g1...` address, select the Onyx testnet, solve the hCaptcha, submit. Repeat for the `guest2` address. Confirm both balances: `gnokey query bank/balances/<address> -remote https://rpc.onyx.testnets.gno.land:443`.
-5. **Deploy (5 min).** From the repo folder: `./scripts/deploy.sh <your-g1-address> hearthside`. Then open `https://onyx.testnets.gno.land/r/<your-g1-address>/hearthside` — the tavern board should render. If the page lags, wait a minute and retry (package approval: https://gpas.latest.testnets.gno.land).
+5. **Deploy (5 min).** From the repo folder: `./scripts/deploy.sh <your-g1-address> hearthside`. Then open https://onyx.testnets.gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside — the tavern board should render. If the page lags, wait a minute and retry (package approval: https://gpas.latest.testnets.gno.land).
 6. **Set the keeper + demo run (10 min).** Run the SetKeeper command printed by deploy.sh, then `./scripts/demo.sh gno.land/r/<your-g1-address>/hearthside hearthside guest2 <guest2-address>`. Refresh the realm page and confirm: settled round, guestbook entry with 1 cheer, tip in totals. Copy your deployment link into README ("Deployment link" line).
 7. **Public repo (10 min).** Create a public GitHub repo named `hearthside`, then from the project folder:
    ```sh
@@ -104,3 +104,17 @@ If you win: identity checks apply before payout, and retention prizes (up to 4x)
 - Deployer key already exists locally: `host` = g184g3d705ggwle3r8yfezke8lrsxrp2wxeljxns (unfunded on Onyx at 15 Dec check); guest = g18l2zmdn7k6ghkljdrzkag2zh4tk2lqf6982vtq.
 - Blockers needing live browser (parent): (1) faucet.gno.land reCAPTCHA claim 100 GNOT to host address (Onyx); (2) create public GitHub repo Dgbangba/hearthside (404 at check) + push; (3) DoraHacks sign-in/register + submit BUIDL with testnet link, repo, video; (4) demo video record/upload.
 - Nigeria eligibility: official terms exclude only comprehensively sanctioned countries (Cuba, Iran, North Korea, Syria, Crimea/Donetsk/Luhansk) — Nigeria eligible, 18+, pseudonymous OK, winner KYC before payout (by 22 Dec or payout delayed).
+
+## Deploy status 15 Dec 2026 (honest)
+
+Realm NOT yet live on Onyx: host key (100 GNOT funded) password unrecorded/unrecoverable from notes. Fresh deployer g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75 needs faucet; deploy immediately after via local RPC relay (gnokey -remote tcp://127.0.0.1:8791). Do not claim live deployment link until addpkg tx confirms and render verifies.
+
+## DEPLOYED 15 Dec 2026 — Onyx testnet LIVE
+
+- Live realm: https://onyx.testnets.gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside
+- Package: `gno.land/r/g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75/hearthside`
+- addpkg tx: `432Zgebv5qGSoXeBOOTN5UU8xdNx7Q0h2DcLtzjq06U=` at height 1877906, gas used 74151735. GPAS enabled package seconds later (initial call/render 404 until activation, then render 200).
+- SetKeeper tx: `NmLR5mVvrOSuIuVA1euOFvgQ/HFgNGusN87dzXldhWQ=` at height 1877920, KeeperSet event keeper=g1ekxkp9zgh059dgdn6knzwr9pvscndahygtna75.
+- Render verified 200: "Hearthside — the on-chain tavern", rounds 0, guestbook 0, tips 0, keeper shown.
+- Demo video: https://youtu.be/SUzz5WGjC30
+- Mainnet deploy still required by Fri 18 Dec 02:00 Lagos per 11 Dec rule; BUIDL must be submitted before Wed 16 Dec 02:00 Lagos for GNOT batch screening.
